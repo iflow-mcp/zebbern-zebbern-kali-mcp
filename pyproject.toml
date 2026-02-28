@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_zebbern-zebbern-kali-mcp"
+version = "0.1.0"
+description = "A comprehensive Model Context Protocol (MCP) server for Kali Linux penetration testing with 139 tools"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "zebbern", email = "zebbern@example.com"}
+]
+keywords = ["mcp", "kali", "penetration-testing", "security", "fastmcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "Flask>=2.3.0",
+    "Werkzeug>=2.3.0",
+    "requests>=2.28.0",
+    "paramiko>=3.0.0",
+    "mcp>=0.9.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "pylint>=2.17",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+zebbern-kali-mcp = "mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/zebbern/zebbern-kali-mcp"
+Documentation = "https://github.com/zebbern/zebbern-kali-mcp#readme"
+Repository = "https://github.com/zebbern/zebbern-kali-mcp.git"
+Issues = "https://github.com/zebbern/zebbern-kali-mcp/issues"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["zebbern-kali*"]
+exclude = ["tests*", "docs*", "scripts*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.pylint]
+max-line-length = 100
+disable = ["C0114", "C0115", "C0116"]
